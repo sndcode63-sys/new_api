@@ -1,0 +1,100 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Rent Collection API",
+    "version": "1.0.0",
+    "description": "Complete Rent Collection API with full request bodies"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/send-otp": {
+      "post": {
+        "summary": "Send OTP",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "mobile": "9876543210"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP sent"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/verify-otp": {
+      "post": {
+        "summary": "Verify OTP",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "mobile": "9876543210",
+                "otp": "123456"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login success"
+          }
+        }
+      }
+    },
+    "/api/v1/owner/properties": {
+      "post": {
+        "summary": "Add Property",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "propertyName": "Sky Heights",
+                "address": "Mumbai",
+                "propertyType": "Apartment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Property created"
+          }
+        }
+      },
+      "get": {
+        "summary": "Get Properties",
+        "responses": {
+          "200": {
+            "description": "Property list"
+          }
+        }
+      }
+    }
+  }
+}
